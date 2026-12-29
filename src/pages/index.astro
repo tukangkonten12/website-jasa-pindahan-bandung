@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import s from '../data/site.json';
+import { layanan } from '../data/isi.js';
+import { area } from '../data/area.js';
+---
+<Base title="Jasa Pindahan Bandung, Cimahi, Lembang | Pilar Transport" description="Jasa pindahan Bandung Raya dengan packing bubble wrap, untuk rumah, kos, apartemen, dan kantor. Rute Jawa dan Bali.">
+<section class="muda"><div class="w dua"><div><h1>Jasa pindahan Bandung dengan barang terbungkus rapi</h1>
+<p>Tim kami mengemas, mengangkut, dan menurunkan barang Anda di Bandung Raya, juga untuk perjalanan ke kota lain di Jawa dan Bali.</p>
+<p><a class="btn" href={`https://wa.me/${s.wa}`}>Minta perkiraan biaya</a> <a class="btn garis" href="#area">Cek kecamatan Anda</a></p>
+<ul class="cip"><li>Berbadan hukum PT</li><li>CS 24 jam</li><li>Asuransi atas permintaan</li></ul></div>
+<img src="/images/truk-box-parkir.webp" alt="Truk box Pilar Transport sedang parkir" fetchpriority="high"></div></section>
+<section><div class="w"><h2>Yang kami pindahkan</h2><div class="kisi">{layanan.map(([j,t,f]) => <article class="kartu"><img src={`/images/${f}.webp`} alt={j} loading="lazy"><div><h3>{j}</h3><p>{t}</p></div></article>)}</div><p><a href="/layanan/">Semua layanan</a></p></div></section>
+<section class="muda"><div class="w dua"><img src="/images/membungkus-meja.webp" alt="Petugas membungkus meja dengan bubble wrap" loading="lazy"><div><h2>Jalan menanjak dan gang sempit</h2><p>Di kawasan perbukitan seperti Lembang, Cimenyan, atau Dago, kondisi jalan menentukan ukuran truk. Kirim foto aksesnya sebelum kami menyarankan armada.</p><p><a href="/kontak/">Kirim detail pindahan</a></p></div></div></section>
+<section id="area"><div class="w"><h2>Area layanan di Bandung Raya</h2><p>Kami melayani penjemputan dan pengantaran di kecamatan berikut.</p>{Object.entries(area).map(([k,d]) => <><h3>{k}</h3><ul class="cip">{d.map(x => <li>{x}</li>)}</ul></>)}</div></section>
+</Base>

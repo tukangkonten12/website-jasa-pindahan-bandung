@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jasapindahanbandung.my.id/sitemap-index.xml
